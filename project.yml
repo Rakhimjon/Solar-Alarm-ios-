@@ -1,0 +1,160 @@
+name: SolarAlarm
+options:
+  bundleIdPrefix: uz.solaralarm
+  deploymentTarget:
+    iOS: "26.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    SWIFT_APPROACHABLE_CONCURRENCY: YES
+    CODE_SIGN_STYLE: Automatic
+    DEVELOPMENT_TEAM: P656Q8XUL8
+    TARGETED_DEVICE_FAMILY: "1"
+    LOCALIZATION_PREFERS_STRING_CATALOGS: YES
+    SWIFT_EMIT_LOC_STRINGS: YES
+targets:
+  SolarAlarm:
+    type: application
+    platform: iOS
+    sources:
+      - SolarAlarm
+      - Shared
+      - FocusShield
+    dependencies:
+      - target: SolarAlarmWidgets
+      - target: SolarAlarmMonitor
+      - target: SolarAlarmShield
+      - target: SolarAlarmShieldAction
+    entitlements:
+      path: SolarAlarm/SolarAlarm.entitlements
+      properties:
+        com.apple.developer.family-controls: true
+        com.apple.security.application-groups: [group.uz.solaralarm.app]
+    info:
+      path: SolarAlarm/Info.plist
+      properties:
+        CFBundleDisplayName: Solar Alarm
+        CFBundleDevelopmentRegion: uz
+        CFBundleShortVersionString: "1.0.0"
+        CFBundleVersion: "1"
+        UILaunchScreen:
+          UIColorName: SolarSplash
+          UIImageName: LaunchIcon
+          UIImageRespectsSafeAreaInsets: false
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        NSAlarmKitUsageDescription: "Uyg'otgichlar ovozsiz rejimda ham chalinishi uchun ruxsat kerak."
+        NSSupportsLiveActivities: true
+        UIBackgroundModes: [fetch]
+        BGTaskSchedulerPermittedIdentifiers: [uz.solaralarm.refresh]
+        ITSAppUsesNonExemptEncryption: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: uz.solaralarm.app
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS: YES
+        SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
+  SolarAlarmWidgets:
+    type: app-extension
+    platform: iOS
+    sources:
+      - SolarAlarmWidgets
+      - Shared
+    info:
+      path: SolarAlarmWidgets/Info.plist
+      properties:
+        CFBundleDisplayName: Solar Alarm
+        CFBundleShortVersionString: "1.0.0"
+        CFBundleVersion: "1"
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: uz.solaralarm.app.widgets
+        SKIP_INSTALL: YES
+  SolarAlarmMonitor:
+    type: app-extension
+    platform: iOS
+    sources:
+      - SolarAlarmMonitor
+      - FocusShield
+    entitlements:
+      path: SolarAlarmMonitor/SolarAlarmMonitor.entitlements
+      properties:
+        com.apple.developer.family-controls: true
+        com.apple.security.application-groups: [group.uz.solaralarm.app]
+    info:
+      path: SolarAlarmMonitor/Info.plist
+      properties:
+        CFBundleDisplayName: Solar Alarm Monitor
+        CFBundleShortVersionString: "1.0.0"
+        CFBundleVersion: "1"
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.deviceactivity.monitor-extension
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).FocusMonitor
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: uz.solaralarm.app.monitor
+        SKIP_INSTALL: YES
+  SolarAlarmShield:
+    type: app-extension
+    platform: iOS
+    sources: [SolarAlarmShield]
+    entitlements:
+      path: SolarAlarmShield/SolarAlarmShield.entitlements
+      properties:
+        com.apple.developer.family-controls: true
+    info:
+      path: SolarAlarmShield/Info.plist
+      properties:
+        CFBundleDisplayName: Solar Alarm Shield
+        CFBundleShortVersionString: "1.0.0"
+        CFBundleVersion: "1"
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.ManagedSettingsUI.shield-configuration-service
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).FocusShieldConfiguration
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: uz.solaralarm.app.shield
+        SKIP_INSTALL: YES
+  SolarAlarmShieldAction:
+    type: app-extension
+    platform: iOS
+    sources: [SolarAlarmShieldAction]
+    entitlements:
+      path: SolarAlarmShieldAction/SolarAlarmShieldAction.entitlements
+      properties:
+        com.apple.developer.family-controls: true
+    info:
+      path: SolarAlarmShieldAction/Info.plist
+      properties:
+        CFBundleDisplayName: Solar Alarm Shield Action
+        CFBundleShortVersionString: "1.0.0"
+        CFBundleVersion: "1"
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.ManagedSettings.shield-action-service
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).FocusShieldAction
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: uz.solaralarm.app.shieldaction
+        SKIP_INSTALL: YES
+  SolarAlarmTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [SolarAlarmTests]
+    dependencies:
+      - target: SolarAlarm
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        BUNDLE_LOADER: $(TEST_HOST)
+        TEST_HOST: $(BUILT_PRODUCTS_DIR)/SolarAlarm.app/SolarAlarm
+        SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
+schemes:
+  SolarAlarm:
+    build:
+      targets:
+        SolarAlarm: all
+    test:
+      targets: [SolarAlarmTests]
