@@ -28,3 +28,7 @@ struct RootView: View {
         }
     }
 }
+
+#Preview {
+    RootView(container: AppContainer.preview)
+}

@@ -73,3 +73,7 @@ struct LaunchIntroView: View {
         }
     }
 }
+
+#Preview {
+    LaunchIntroView(viewModel: LaunchIntroViewModel()) {}
+}

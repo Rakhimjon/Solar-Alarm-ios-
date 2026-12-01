@@ -171,3 +171,9 @@ struct HabitListView: View {
         }
     }
 }
+
+#Preview {
+    NavigationStack {
+        HabitListView(viewModel: AppContainer.preview.makeHabitListViewModel(router: AppRouter()))
+    }
+}

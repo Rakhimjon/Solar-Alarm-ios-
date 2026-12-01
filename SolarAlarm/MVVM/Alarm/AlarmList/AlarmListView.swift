@@ -153,3 +153,9 @@ struct AlarmListView: View {
         .listRowBackground(Color.clear)
     }
 }
+
+#Preview {
+    NavigationStack {
+        AlarmListView(viewModel: AppContainer.preview.makeAlarmListViewModel())
+    }
+}

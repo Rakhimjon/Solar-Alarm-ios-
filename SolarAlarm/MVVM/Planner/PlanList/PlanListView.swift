@@ -165,3 +165,9 @@ struct PlanListView: View {
         .listRowInsets(EdgeInsets(top: 0, leading: 16, bottom: 0, trailing: 16))
     }
 }
+
+#Preview {
+    NavigationStack {
+        PlanListView(viewModel: AppContainer.preview.makePlanListViewModel(onStartFocus: { _ in }))
+    }
+}

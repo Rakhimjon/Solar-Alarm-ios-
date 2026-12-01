@@ -71,3 +71,7 @@ private struct TabStack<Root: View>: View {
         }
     }
 }
+
+#Preview {
+    MainTabView(container: AppContainer.preview)
+}

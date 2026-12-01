@@ -167,7 +167,7 @@
 		078156869D13FC2073896697 /* FocusShieldConfiguration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FocusShieldConfiguration.swift; sourceTree = "<group>"; };
 		07BBC43CBEBB276871A4D4AF /* SolarClockView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SolarClockView.swift; sourceTree = "<group>"; };
 		0BA12F698FF3800797DDBF87 /* Log.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Log.swift; sourceTree = "<group>"; };
-		0BDF169D5F91FB9E169609B1 /* SolarAlarm.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = SolarAlarm.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		0BDF169D5F91FB9E169609B1 /* SolarAlarm.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SolarAlarm.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		0C17A773DB75FA1778A5BF9D /* HabitStreakTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HabitStreakTests.swift; sourceTree = "<group>"; };
 		0CB0FD45C4C18290457F38CB /* FocusShield.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FocusShield.swift; sourceTree = "<group>"; };
 		0DF774DD3F1836FE90E460B5 /* SolarCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SolarCard.swift; sourceTree = "<group>"; };
@@ -882,7 +882,6 @@
 						ProvisioningStyle = Automatic;
 					};
 					E537C2F13803A83E7761BB4F = {
-						DevelopmentTeam = P656Q8XUL8;
 						ProvisioningStyle = Automatic;
 					};
 					EB3B91FEECFE88D57581A192 = {
@@ -1408,6 +1407,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = SolarAlarm/SolarAlarm.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
+				DEVELOPMENT_TEAM = P656Q8XUL8;
 				INFOPLIST_FILE = SolarAlarm/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",

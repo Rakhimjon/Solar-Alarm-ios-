@@ -81,3 +81,11 @@ final class AppContainer {
         }
     }
 }
+
+#if DEBUG
+extension AppContainer {
+    /// Shared in-memory container for SwiftUI previews. Kept alive because
+    /// factories capture `unowned self`.
+    static let preview = AppContainer(inMemory: true)
+}
+#endif

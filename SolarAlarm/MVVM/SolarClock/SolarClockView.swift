@@ -135,3 +135,9 @@ struct SolarClockView: View {
         return m == 0 ? "\(h) soatdan so'ng" : "\(h) soat \(m) daqiqadan so'ng"
     }
 }
+
+#Preview {
+    NavigationStack {
+        SolarClockView(viewModel: AppContainer.preview.makeSolarClockViewModel(onCreateAlarm: { _ in }, onOpenSettings: {}))
+    }
+}

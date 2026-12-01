@@ -441,3 +441,9 @@ private struct Hourglass: View {
 private func rgb(_ hex: UInt32) -> Color {
     Color(red: Double((hex >> 16) & 0xFF) / 255, green: Double((hex >> 8) & 0xFF) / 255, blue: Double(hex & 0xFF) / 255)
 }
+
+#Preview {
+    NavigationStack {
+        FocusTimerView(viewModel: AppContainer.preview.focusTimer)
+    }
+}

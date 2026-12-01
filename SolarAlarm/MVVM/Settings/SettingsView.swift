@@ -37,3 +37,9 @@ struct SettingsView: View {
         .navigationTitle("Sozlamalar")
     }
 }
+
+#Preview {
+    NavigationStack {
+        SettingsView(settings: SettingsStore())
+    }
+}
