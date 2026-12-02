@@ -33,7 +33,7 @@ struct HabitReminders {
         // Snapshot first: a model can change or be deleted while awaiting.
         let plans = habits.compactMap { habit -> Plan? in
             guard !habit.isArchived, let event = habit.reminderEvent else { return nil }
-            return Plan(id: habit.id, title: "\(habit.emoji) \(habit.name)", event: event, offset: habit.reminderOffset,
+            return Plan(id: habit.id, title: habit.name, event: event, offset: habit.reminderOffset,
                         scheduled: days.map(habit.isScheduled(on:)), doneToday: habit.isDone(on: now))
         }
 

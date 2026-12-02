@@ -29,7 +29,7 @@ final class HabitFormViewModel {
         guard draft.isValid else { return }
         let target = habit ?? Habit(name: "")
         target.name = draft.name.trimmingCharacters(in: .whitespacesAndNewlines)
-        target.emoji = draft.emoji
+        target.symbol = draft.symbol
         target.color = draft.color
         // All seven days is the same as every day.
         target.weekdays = draft.weekdays.count == 7 ? [] : draft.weekdays.sorted()

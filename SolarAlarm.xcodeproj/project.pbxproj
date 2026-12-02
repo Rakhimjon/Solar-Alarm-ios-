@@ -16,6 +16,7 @@
 		0AC05E4C71DDA3D74D3DEE0B /* SolarCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0DF774DD3F1836FE90E460B5 /* SolarCard.swift */; };
 		0B7B0E2F76F60D98AFE412D1 /* FocusShield.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CB0FD45C4C18290457F38CB /* FocusShield.swift */; };
 		0C93A07C9B61800784541F0D /* AppFont.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A605F8D4A571564A111B64F /* AppFont.swift */; };
+		12A25092626D653ABA3A590B /* HabitIcon.swift in Sources */ = {isa = PBXBuildFile; fileRef = EA88ED53F00F7549FFF1CB27 /* HabitIcon.swift */; };
 		19112B389C8D2F5634EFBC05 /* AlarmScheduleTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46D7462ED8CDC969F2F20978 /* AlarmScheduleTests.swift */; };
 		19147657543BAC647CAE7008 /* AlarmFormModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC4A220420B53331EC4A242F /* AlarmFormModel.swift */; };
 		19CA3D9550DC49359B292EBF /* Log.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0BA12F698FF3800797DDBF87 /* Log.swift */; };
@@ -55,6 +56,7 @@
 		83690D40F687393A4E20D9A5 /* LaunchIntroViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = C4FFBA95D8EAECB3BD0EF82C /* LaunchIntroViewModel.swift */; };
 		83B74D8A22DCB93BAEE6FECC /* HabitStreakTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C17A773DB75FA1778A5BF9D /* HabitStreakTests.swift */; };
 		859BADF05541062B3EDE9E79 /* Habit.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89DD0D0B1F2AA59A6AFBEEE6 /* Habit.swift */; };
+		868A18E5116072C60828A6A5 /* HabitIconTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1E49305BE7ADFE006BA2DD6 /* HabitIconTests.swift */; };
 		873E7DB6850E27FCF2431937 /* AlarmLiveActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF5CB4136ABB9730C3A97360 /* AlarmLiveActivity.swift */; };
 		9589944D50D3811046305649 /* SolarClockView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 07BBC43CBEBB276871A4D4AF /* SolarClockView.swift */; };
 		964CBE1FF8F40E01BC490B0D /* AlarmListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 376BAD14B48C4E14D88FEA8A /* AlarmListView.swift */; };
@@ -167,7 +169,7 @@
 		078156869D13FC2073896697 /* FocusShieldConfiguration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FocusShieldConfiguration.swift; sourceTree = "<group>"; };
 		07BBC43CBEBB276871A4D4AF /* SolarClockView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SolarClockView.swift; sourceTree = "<group>"; };
 		0BA12F698FF3800797DDBF87 /* Log.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Log.swift; sourceTree = "<group>"; };
-		0BDF169D5F91FB9E169609B1 /* SolarAlarm.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SolarAlarm.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		0BDF169D5F91FB9E169609B1 /* SolarAlarm.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = SolarAlarm.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		0C17A773DB75FA1778A5BF9D /* HabitStreakTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HabitStreakTests.swift; sourceTree = "<group>"; };
 		0CB0FD45C4C18290457F38CB /* FocusShield.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FocusShield.swift; sourceTree = "<group>"; };
 		0DF774DD3F1836FE90E460B5 /* SolarCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SolarCard.swift; sourceTree = "<group>"; };
@@ -257,11 +259,13 @@
 		E67557605509C4A1C68AAAD2 /* EmptyStateView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmptyStateView.swift; sourceTree = "<group>"; };
 		E6792BACD26FCE581DDB451D /* HabitReminders.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HabitReminders.swift; sourceTree = "<group>"; };
 		E8EC36D9AC75601AECFF4DF5 /* loud_beep.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = loud_beep.wav; sourceTree = "<group>"; };
+		EA88ED53F00F7549FFF1CB27 /* HabitIcon.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HabitIcon.swift; sourceTree = "<group>"; };
 		EA9204E8AAB16C084971F1D5 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		EBC2598E05D4E95F99FB39AA /* gentle_chime.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = gentle_chime.wav; sourceTree = "<group>"; };
 		EC4A220420B53331EC4A242F /* AlarmFormModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlarmFormModel.swift; sourceTree = "<group>"; };
 		EE36E9EED932AC5AFB2B2948 /* SolarAlarmShieldAction.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = SolarAlarmShieldAction.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		F087455A126B064D1D9DE5C0 /* AppRouter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppRouter.swift; sourceTree = "<group>"; };
+		F1E49305BE7ADFE006BA2DD6 /* HabitIconTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HabitIconTests.swift; sourceTree = "<group>"; };
 		F386A46286EA8678B2903DCA /* SolarAlarmMonitor.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = SolarAlarmMonitor.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		F53E60865CE5D94EB362EA8E /* AlarmIntents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlarmIntents.swift; sourceTree = "<group>"; };
 		F8BA0512104D6DCA5D7118B5 /* HabitFormViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HabitFormViewModel.swift; sourceTree = "<group>"; };
@@ -289,6 +293,7 @@
 			children = (
 				89DD0D0B1F2AA59A6AFBEEE6 /* Habit.swift */,
 				12D714892131A9D0CE34B2BC /* HabitColor.swift */,
+				EA88ED53F00F7549FFF1CB27 /* HabitIcon.swift */,
 			);
 			path = Habit;
 			sourceTree = "<group>";
@@ -369,6 +374,7 @@
 			isa = PBXGroup;
 			children = (
 				46D7462ED8CDC969F2F20978 /* AlarmScheduleTests.swift */,
+				F1E49305BE7ADFE006BA2DD6 /* HabitIconTests.swift */,
 				0C17A773DB75FA1778A5BF9D /* HabitStreakTests.swift */,
 				7DEBF86B6CB764E6A2B26C59 /* SolarTimeTests.swift */,
 			);
@@ -882,6 +888,7 @@
 						ProvisioningStyle = Automatic;
 					};
 					E537C2F13803A83E7761BB4F = {
+						DevelopmentTeam = P656Q8XUL8;
 						ProvisioningStyle = Automatic;
 					};
 					EB3B91FEECFE88D57581A192 = {
@@ -984,6 +991,7 @@
 				CE3AFBAC2FCA19D610CC168D /* HabitFormView.swift in Sources */,
 				CC400ECC14690663F7CC37E2 /* HabitFormViewModel.swift in Sources */,
 				08EEDB0AEF4E530B9B2F22C8 /* HabitGrid.swift in Sources */,
+				12A25092626D653ABA3A590B /* HabitIcon.swift in Sources */,
 				ACCBB2E33469E29F58865626 /* HabitListModel.swift in Sources */,
 				9C939D0A26A30A2140B83D54 /* HabitListView.swift in Sources */,
 				4DAD91890CD24522A95E5FAD /* HabitListViewModel.swift in Sources */,
@@ -1033,6 +1041,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				19112B389C8D2F5634EFBC05 /* AlarmScheduleTests.swift in Sources */,
+				868A18E5116072C60828A6A5 /* HabitIconTests.swift in Sources */,
 				83B74D8A22DCB93BAEE6FECC /* HabitStreakTests.swift in Sources */,
 				4AB6E98CAABE6E1DA8140B5B /* SolarTimeTests.swift in Sources */,
 			);
@@ -1407,7 +1416,6 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = SolarAlarm/SolarAlarm.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
-				DEVELOPMENT_TEAM = P656Q8XUL8;
 				INFOPLIST_FILE = SolarAlarm/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",

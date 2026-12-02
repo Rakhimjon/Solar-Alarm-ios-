@@ -55,6 +55,8 @@ struct RingingView: View {
                     Button { viewModel.didTapSnooze() } label: {
                         Label("5 daqiqa", systemImage: "zzz").frame(maxWidth: .infinity, minHeight: 52)
                     }
+                    // Snooze would skip the sun mission, so it waits for it like Stop.
+                    .disabled(!viewModel.canStop)
                     Button { viewModel.didTapFocus() } label: {
                         Label("Fokus", systemImage: "hourglass").frame(maxWidth: .infinity, minHeight: 52)
                     }

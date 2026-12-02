@@ -71,8 +71,12 @@ struct HabitDetailView: View {
 
     private func header(_ habit: Habit) -> some View {
         HStack(spacing: AppSpacing.s16) {
-            Text(habit.emoji)
-                .font(.largeTitle)
+            Image(systemName: habit.icon)
+                .font(.title)
+                .foregroundStyle(habit.color.color)
+                .frame(width: 60, height: 60)
+                .background(habit.color.color.opacity(0.15), in: .rect(cornerRadius: 16))
+                .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: AppSpacing.s4) {
                 Text(habit.name)
                     .font(.appTitle)
@@ -183,7 +187,6 @@ struct HabitDetailView: View {
 
     private func dayCell(_ day: Date, habit: Habit, tint: Color) -> some View {
         let done = habit.isDone(on: day)
-        let progress = habit.progress(on: day)
         let hasNote = habit.note(on: day) != nil
         let isFuture = day > .now
         let isToday = Calendar.current.isDateInToday(day)
@@ -192,9 +195,7 @@ struct HabitDetailView: View {
                 .font(.appCaption)
                 .frame(maxWidth: .infinity, minHeight: 44)
                 .foregroundStyle(done ? .white : (isFuture ? Color.solarTextMuted.opacity(0.5) : Color.solarTextPrimary))
-                .background(done ? tint
-                            : progress > 0 ? tint.opacity(0.16 + 0.6 * progress)
-                            : tint.opacity(habit.isScheduled(on: day) && !isFuture ? 0.12 : 0), in: .rect(cornerRadius: 12))
+                .background(isFuture ? .clear : habit.tileColor(on: day), in: .rect(cornerRadius: 12))
                 .overlay {
                     if isToday { RoundedRectangle(cornerRadius: 12).strokeBorder(tint, lineWidth: 2) }
                 }
@@ -215,3 +216,5 @@ struct HabitDetailView: View {
         .accessibilityAction(named: "Izoh") { viewModel.didTapNote(day) }
     }
 }
+
+

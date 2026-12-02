@@ -37,7 +37,6 @@ struct HabitGrid: View {
         let start = calendar.startOfDay(for: today)
         let mondayOffset = DayKey.weekday(of: start) - 1
         let firstMonday = calendar.date(byAdding: .day, value: -mondayOffset - (weeks - 1) * 7, to: start) ?? start
-        let created = calendar.startOfDay(for: habit.createdAt)
         let color = habit.color.color
         return Canvas { context, size in
             let width = CGFloat(weeks) * (cell + gap) - gap
@@ -47,19 +46,11 @@ struct HabitGrid: View {
                     guard let day = calendar.date(byAdding: .day, value: w * 7 + d, to: firstMonday), day <= start else { continue }
                     let rect = CGRect(x: originX + CGFloat(w) * (cell + gap), y: CGFloat(d) * (cell + gap), width: cell, height: cell)
                     let path = Path(roundedRect: rect, cornerRadius: cell * 0.28)
-                    let shading: GraphicsContext.Shading
-                    let progress = habit.progress(on: day)
-                    if progress >= 1 {
-                        shading = .color(color)
-                    } else if progress > 0 {
-                        // Part of a multi-tap target.
-                        shading = .color(color.opacity(0.16 + 0.6 * progress))
-                    } else if day < created || !habit.isScheduled(on: day) {
-                        shading = .color(color.opacity(0.06))
-                    } else {
-                        shading = .color(color.opacity(0.16))
+                    context.fill(path, with: .color(habit.tileColor(on: day)))
+                    if day == start && !habit.isDone(on: day) {
+                        // Today, still open: outlined so it is easy to find.
+                        context.stroke(path, with: .color(color), lineWidth: max(1, cell * 0.12))
                     }
-                    context.fill(path, with: shading)
                 }
             }
         }

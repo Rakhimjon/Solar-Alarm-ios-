@@ -37,3 +37,7 @@ struct EmptyStateView: View {
         .frame(maxWidth: .infinity)
     }
 }
+
+#Preview {
+    EmptyStateView(symbol: "String", title: "", message: "")
+}

@@ -41,7 +41,7 @@ final class AppContainer {
     // MARK: Screens
 
     func makeSolarClockViewModel(onCreateAlarm: @escaping (SolarEvent) -> Void, onOpenSettings: @escaping () -> Void) -> SolarClockViewModel {
-        SolarClockViewModel(settings: settings, repository: solar, onCreateAlarm: onCreateAlarm, onOpenSettings: onOpenSettings)
+        SolarClockViewModel(settings: settings, repository: solar, alarms: alarms, onCreateAlarm: onCreateAlarm, onOpenSettings: onOpenSettings)
     }
 
     func makeAlarmListViewModel() -> AlarmListViewModel {

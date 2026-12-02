@@ -95,8 +95,11 @@ struct HabitListView: View {
         let tint = habit.color.color
         return VStack(alignment: .leading, spacing: AppSpacing.s12) {
             HStack(spacing: AppSpacing.s12) {
-                Text(habit.emoji)
-                    .font(.title2)
+                Image(systemName: habit.icon)
+                    .font(.title3)
+                    .foregroundStyle(tint)
+                    .frame(width: 44, height: 44)
+                    .background(tint.opacity(0.15), in: .rect(cornerRadius: 12))
                     .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: AppSpacing.s4) {
                     Text(habit.name)
@@ -151,16 +154,18 @@ struct HabitListView: View {
         return HStack(spacing: AppSpacing.s8) {
             ForEach(days, id: \.self) { day in
                 let done = habit.isDone(on: day)
-                let progress = habit.progress(on: day)
                 Button { viewModel.didToggle(habit, on: day) } label: {
                     VStack(spacing: AppSpacing.s4) {
                         Text(DayKey.shortNames[DayKey.weekday(of: day)] ?? "")
                             .font(.caption2)
                             .foregroundStyle(Color.solarTextMuted)
                         RoundedRectangle(cornerRadius: 10)
-                            .fill(done ? habit.color.color
-                                  : progress > 0 ? habit.color.color.opacity(0.16 + 0.6 * progress)
-                                  : habit.color.color.opacity(habit.isScheduled(on: day) ? 0.16 : 0.06))
+                            .fill(habit.tileColor(on: day))
+                            .overlay {
+                                if calendar.isDateInToday(day) && !done {
+                                    RoundedRectangle(cornerRadius: 10).strokeBorder(habit.color.color, lineWidth: 2)
+                                }
+                            }
                             .frame(height: 36)
                     }
                     .frame(maxWidth: .infinity)

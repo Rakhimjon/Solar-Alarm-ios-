@@ -5,13 +5,15 @@
 //  Created by Rakhim Abdullayev on 30.11.2026.
 //
 //  "Namoz": the next time, large, with how long until it, then the six
-//  times as a plain list. Long-press a time to set an alarm for it.
+//  times as a plain list. The bell on each row sets an alarm for that time
+//  and is filled when one is already on.
 //
 
 import SwiftUI
 
 struct SolarClockView: View {
     @State private var viewModel: SolarClockViewModel
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     init(viewModel: SolarClockViewModel) {
         _viewModel = State(initialValue: viewModel)
@@ -49,6 +51,7 @@ struct SolarClockView: View {
         }
         .background(Color.solarBackground)
         .navigationTitle("Namoz")
+        .navigationSubtitle(todayText)
         .toolbar {
             ToolbarItem(placement: .topBarLeading) { regionMenu }
             ToolbarItem(placement: .topBarTrailing) {
@@ -57,6 +60,7 @@ struct SolarClockView: View {
             }
         }
         .task { await viewModel.load() }
+        .onAppear { viewModel.refreshAlarms() }
     }
 
     private var regionMenu: some View {
@@ -99,15 +103,35 @@ struct SolarClockView: View {
 
     private func row(_ time: SolarTime, now: Date, isNext: Bool) -> some View {
         let isPast = time.date < now && !isNext
+        let hasAlarm = viewModel.alarmedEvents.contains(time.event)
+        let clock = Text(time.date, format: .dateTime.hour(.twoDigits(amPM: .omitted)).minute(.twoDigits))
+            .monospacedDigit()
+            .lineLimit(1)
+            .fixedSize()
         return HStack {
-            Text(time.event.title)
-            Spacer()
-            Text(time.date, format: .dateTime.hour(.twoDigits(amPM: .omitted)).minute(.twoDigits))
-                .monospacedDigit()
+            // At accessibility sizes the name goes above the time so neither breaks.
+            if typeSize.isAccessibilitySize {
+                VStack(alignment: .leading, spacing: AppSpacing.s4) {
+                    Text(time.event.title)
+                    clock
+                }
+                Spacer()
+            } else {
+                Text(time.event.title)
+                Spacer()
+                clock
+            }
             Circle()
                 .fill(isNext ? Color.solarPrimary : .clear)
                 .frame(width: 6, height: 6)
                 .padding(.leading, AppSpacing.s8)
+            Button("Uyg'otgich qo'yish", systemImage: hasAlarm ? "bell.fill" : "bell") {
+                viewModel.didTapCreateAlarm(time.event)
+            }
+            .labelStyle(.iconOnly)
+            .foregroundStyle(hasAlarm ? Color.solarPrimary : Color.solarTextMuted)
+            .frame(minWidth: 44, minHeight: 44)
+            .contentShape(.rect)
         }
         .font(isNext ? .system(.body, weight: .semibold) : .body)
         .foregroundStyle(isPast ? Color.solarTextMuted : Color.solarTextPrimary)
@@ -118,11 +142,21 @@ struct SolarClockView: View {
         }
         .accessibilityElement(children: .combine)
         .accessibilityAddTraits(isNext ? .isSelected : [])
+        .accessibilityValue(hasAlarm ? "Uyg'otgich bor" : "")
         .accessibilityAction(named: "Uyg'otgich qo'yish") { viewModel.didTapCreateAlarm(time.event) }
         .accessibilityIdentifier("solar_alarm_\(time.event.rawValue)")
     }
 
-    private func isSame(_ time: SolarTime, _ next: SolarTime?) -> Bool {
+    /// "2-dekabr, chorshanba · 11 Jumodul-avval 1448".
+    private var todayText: String {
+        let uz = Locale(identifier: "uz_Latn_UZ")
+        var hijri = Date.FormatStyle(date: .long, time: .omitted, locale: uz, calendar: Calendar(identifier: .islamicUmmAlQura))
+        hijri.timeZone = .current
+        let gregorian = Date.now.formatted(.dateTime.day().month(.wide).weekday(.wide).locale(uz))
+        return "\(gregorian) · \(Date.now.formatted(hijri))"
+    }
+
+        private func isSame(_ time: SolarTime, _ next: SolarTime?) -> Bool {
         guard let next else { return false }
         return next.event == time.event && Calendar.current.isDate(next.date, inSameDayAs: time.date)
     }

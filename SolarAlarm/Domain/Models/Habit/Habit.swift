@@ -11,12 +11,16 @@
 
 import Foundation
 import SwiftData
+import SwiftUI
 
 @Model
 final class Habit {
     @Attribute(.unique) var id: UUID
     var name: String
+    /// Emoji from before icons existed; new habits use `symbol`.
     var emoji: String
+    /// SF Symbol name; empty on habits saved before icons existed.
+    var symbol: String = ""
     var colorIndex: Int
     /// 1 = Monday … 7 = Sunday; empty = every day.
     var weekdays: [Int]
@@ -38,7 +42,7 @@ final class Habit {
     init(
         id: UUID = UUID(),
         name: String,
-        emoji: String = "⭐",
+        symbol: String = "star.fill",
         color: HabitColor = .amber,
         weekdays: [Int] = [],
         createdAt: Date = .now,
@@ -48,13 +52,30 @@ final class Habit {
     ) {
         self.id = id
         self.name = name
-        self.emoji = emoji
+        self.emoji = ""
+        self.symbol = symbol
         self.colorIndex = color.rawValue
         self.weekdays = weekdays
         self.createdAt = createdAt
         self.completedDays = completedDays
         self.sortOrder = sortOrder
         self.dailyTarget = max(1, dailyTarget)
+    }
+
+    /// The SF Symbol to draw, mapping an old emoji when there is no symbol yet.
+    var icon: String {
+        symbol.isEmpty ? (HabitIcon.legacy[emoji] ?? "star.fill") : symbol
+    }
+
+    /// Fill for a past day's tile: the habit color means done, a lighter tint
+    /// means partly done, gray means missed, a faint gray means not scheduled.
+    func tileColor(on day: Date) -> Color {
+        let progress = progress(on: day)
+        if progress >= 1 { return color.color }
+        if progress > 0 { return color.color.opacity(0.3 + 0.5 * progress) }
+        let created = Calendar.current.startOfDay(for: createdAt)
+        let scheduled = isScheduled(on: day) && day >= created
+        return Color.gray.opacity(scheduled ? 0.2 : 0.08)
     }
 
     var color: HabitColor {

@@ -13,15 +13,19 @@ final class SolarClockViewModel {
     private(set) var state: SolarClockModel.State = .loading
     /// Tomorrow's cycle, for the countdown after Xufton.
     private(set) var tomorrow: DaySolarCycle?
+    /// Prayers with at least one enabled alarm linked to them.
+    private(set) var alarmedEvents: Set<SolarEvent> = []
 
     let settings: SettingsStore
     private let repository: SolarRepository
+    private let alarms: AlarmRepository
     private let onCreateAlarm: (SolarEvent) -> Void
     private let onOpenSettings: () -> Void
 
-    init(settings: SettingsStore, repository: SolarRepository, onCreateAlarm: @escaping (SolarEvent) -> Void, onOpenSettings: @escaping () -> Void) {
+    init(settings: SettingsStore, repository: SolarRepository, alarms: AlarmRepository, onCreateAlarm: @escaping (SolarEvent) -> Void, onOpenSettings: @escaping () -> Void) {
         self.settings = settings
         self.repository = repository
+        self.alarms = alarms
         self.onCreateAlarm = onCreateAlarm
         self.onOpenSettings = onOpenSettings
     }
@@ -54,6 +58,10 @@ final class SolarClockViewModel {
     func nextTime(after now: Date) -> SolarTime? {
         guard case .loaded(let cycle) = state else { return nil }
         return cycle.next(after: now) ?? tomorrow?.times.first
+    }
+
+    func refreshAlarms() {
+        alarmedEvents = Set(alarms.all().filter(\.isEnabled).compactMap(\.linkedEvent))
     }
 
     func didTapCreateAlarm(_ event: SolarEvent) { onCreateAlarm(event) }

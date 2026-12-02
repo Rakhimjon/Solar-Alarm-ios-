@@ -31,6 +31,18 @@ struct AlarmListView: View {
             if let next = viewModel.nextRing {
                 nextCard(next)
             }
+            if viewModel.alarms.isEmpty {
+                EmptyStateView(
+                    symbol: "alarm",
+                    title: "Uyg'otgich yo'q",
+                    message: "Oddiy vaqtga yoki Bomdod kabi quyosh vaqtiga bog'langan uyg'otgich qo'shing.",
+                    actionTitle: "Uyg'otgich qo'shish",
+                    action: { Task { await viewModel.didTapAdd() } }
+                )
+                // A row, not an overlay, so it stacks below the permission banner.
+                .listRowBackground(Color.clear)
+                .listRowSeparator(.hidden)
+            }
             ForEach(viewModel.alarms) { alarm in
                 row(alarm)
                     .swipeActions {
@@ -42,17 +54,6 @@ struct AlarmListView: View {
         .listRowSpacing(AppSpacing.s8)
         .scrollContentBackground(.hidden)
         .background(Color.solarBackground)
-        .overlay {
-            if viewModel.alarms.isEmpty {
-                EmptyStateView(
-                    symbol: "alarm",
-                    title: "Uyg'otgich yo'q",
-                    message: "Oddiy vaqtga yoki Bomdod kabi quyosh vaqtiga bog'langan uyg'otgich qo'shing.",
-                    actionTitle: "Uyg'otgich qo'shish",
-                    action: { Task { await viewModel.didTapAdd() } }
-                )
-            }
-        }
         .navigationTitle("Uyg'otgich")
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {

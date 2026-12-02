@@ -8,11 +8,9 @@
 import Foundation
 
 enum HabitFormModel {
-    static let emojis = ["⭐", "💧", "📖", "🏃", "🧘", "🕌", "💪", "🥗", "😴", "✍️", "🎯", "🌅", "🚭", "💊", "🧠", "🎸", "🇬🇧", "🧹", "🚶", "☕️"]
-
     struct Draft: Equatable {
         var name = ""
-        var emoji = "⭐"
+        var symbol = "star.fill"
         var color: HabitColor = .amber
         var weekdays: [Int] = []
         var dailyTarget = 1
@@ -23,7 +21,7 @@ enum HabitFormModel {
 
         init(_ habit: Habit) {
             name = habit.name
-            emoji = habit.emoji
+            symbol = habit.icon
             color = habit.color
             weekdays = habit.weekdays
             dailyTarget = habit.dailyTarget
