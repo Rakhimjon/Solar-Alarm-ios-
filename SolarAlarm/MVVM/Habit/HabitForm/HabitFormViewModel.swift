@@ -34,8 +34,10 @@ final class HabitFormViewModel {
         // All seven days is the same as every day.
         target.weekdays = draft.weekdays.count == 7 ? [] : draft.weekdays.sorted()
         target.setDailyTarget(draft.dailyTarget)
-        target.reminderEvent = draft.reminderEvent
-        target.reminderOffset = draft.reminderEvent == nil ? 0 : draft.reminderOffset
+        target.reminderEvent = draft.reminderKind == .prayer ? draft.reminderEvent : nil
+        target.reminderOffset = draft.reminderKind == .prayer ? draft.reminderOffset : 0
+        let time = Calendar.current.dateComponents([.hour, .minute], from: draft.reminderTime)
+        target.reminderMinutes = draft.reminderKind == .time ? (time.hour ?? 8) * 60 + (time.minute ?? 0) : nil
         repository.save(target)
         onFinish()
     }

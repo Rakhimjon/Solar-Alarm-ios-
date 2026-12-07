@@ -33,3 +33,21 @@ struct HabitIconTests {
         #expect(habit.tileColor(on: yesterday) == HabitColor.green.color)
     }
 }
+
+struct HabitReminderTimeTests {
+    @Test func clockTimeFiresAtThatMinute() {
+        let day = Calendar.current.date(from: DateComponents(year: 2026, month: 12, day: 2)) ?? .now
+        let cycle = SolarRepository().cycle(for: day, region: .toshkent)
+        let fire = HabitReminders.fireDate(event: nil, offset: 0, minutes: 21 * 60 + 30, on: day, cycle: cycle)
+        let parts = fire.map { Calendar.current.dateComponents([.day, .hour, .minute], from: $0) }
+        #expect(parts?.day == 2 && parts?.hour == 21 && parts?.minute == 30)
+    }
+
+    @Test func prayerTimeUsesOffset() {
+        let day = Calendar.current.date(from: DateComponents(year: 2026, month: 12, day: 2)) ?? .now
+        let cycle = SolarRepository().cycle(for: day, region: .toshkent)
+        let fajr = cycle.time(of: .fajr)
+        let fire = HabitReminders.fireDate(event: .fajr, offset: -10, minutes: nil, on: day, cycle: cycle)
+        #expect(fire == fajr?.addingTimeInterval(-600))
+    }
+}

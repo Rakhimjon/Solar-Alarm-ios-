@@ -38,6 +38,9 @@ final class Habit {
     /// `SolarEvent` raw value the reminder follows; nil = no reminder.
     var reminderEventRaw: String?
     var reminderOffset: Int = 0
+    /// Clock-time reminder as minutes after midnight; nil = none. Used
+    /// instead of `reminderEventRaw` when the user picks a plain time.
+    var reminderMinutes: Int?
 
     init(
         id: UUID = UUID(),

@@ -83,16 +83,25 @@ struct HabitFormView: View {
                     }
                     section("Eslatma") {
                         VStack(spacing: AppSpacing.s12) {
-                            Picker("Namoz vaqti", selection: $viewModel.draft.reminderEvent) {
-                                Text("Yo'q").tag(SolarEvent?.none)
-                                ForEach(SolarEvent.allCases) { Label($0.title, systemImage: $0.symbol).tag(Optional($0)) }
+                            Picker("Eslatma", selection: $viewModel.draft.reminderKind) {
+                                ForEach(HabitFormModel.ReminderKind.allCases) { Text($0.title).tag($0) }
                             }
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                            if viewModel.draft.reminderEvent != nil {
+                            .pickerStyle(.segmented)
+                            switch viewModel.draft.reminderKind {
+                            case .none:
+                                EmptyView()
+                            case .prayer:
+                                Picker("Namoz vaqti", selection: $viewModel.draft.reminderEvent) {
+                                    ForEach(SolarEvent.allCases) { Label($0.title, systemImage: $0.symbol).tag($0) }
+                                }
+                                .frame(maxWidth: .infinity, alignment: .leading)
                                 Stepper(value: $viewModel.draft.reminderOffset, in: -120...120, step: 5) {
                                     Text(offsetText(viewModel.draft.reminderOffset))
                                         .font(.appBody)
                                 }
+                            case .time:
+                                DatePicker("Vaqt", selection: $viewModel.draft.reminderTime, displayedComponents: .hourAndMinute)
+                                    .font(.appBody)
                             }
                         }
                         .padding(AppSpacing.s16)

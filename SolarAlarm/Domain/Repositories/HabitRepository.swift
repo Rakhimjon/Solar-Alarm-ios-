@@ -38,7 +38,7 @@ final class HabitRepository {
             context.insert(habit)
         }
         try? context.save()
-        let asksPermission = habit.reminderEvent != nil
+        let asksPermission = habit.reminderEvent != nil || habit.reminderMinutes != nil
         Task {
             // Ask before scheduling, or the first requests are dropped.
             if asksPermission { await reminders?.requestAuthorization() }
