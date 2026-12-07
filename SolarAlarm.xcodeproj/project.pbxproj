@@ -58,6 +58,7 @@
 		859BADF05541062B3EDE9E79 /* Habit.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89DD0D0B1F2AA59A6AFBEEE6 /* Habit.swift */; };
 		868A18E5116072C60828A6A5 /* HabitIconTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1E49305BE7ADFE006BA2DD6 /* HabitIconTests.swift */; };
 		873E7DB6850E27FCF2431937 /* AlarmLiveActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF5CB4136ABB9730C3A97360 /* AlarmLiveActivity.swift */; };
+		900BDE26C35F217151249830 /* FocusTimerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE3F765469998EE9364E4DF1 /* FocusTimerTests.swift */; };
 		9589944D50D3811046305649 /* SolarClockView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 07BBC43CBEBB276871A4D4AF /* SolarClockView.swift */; };
 		964CBE1FF8F40E01BC490B0D /* AlarmListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 376BAD14B48C4E14D88FEA8A /* AlarmListView.swift */; };
 		99DD17244B7EAAEC6720575D /* AlarmSound.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6CF4EAD15AFCD1667F886802 /* AlarmSound.swift */; };
@@ -270,6 +271,7 @@
 		F53E60865CE5D94EB362EA8E /* AlarmIntents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlarmIntents.swift; sourceTree = "<group>"; };
 		F8BA0512104D6DCA5D7118B5 /* HabitFormViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HabitFormViewModel.swift; sourceTree = "<group>"; };
 		FD811E2A043C4BD6AF5C62BA /* SolarRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SolarRepository.swift; sourceTree = "<group>"; };
+		FE3F765469998EE9364E4DF1 /* FocusTimerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FocusTimerTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -374,6 +376,7 @@
 			isa = PBXGroup;
 			children = (
 				46D7462ED8CDC969F2F20978 /* AlarmScheduleTests.swift */,
+				FE3F765469998EE9364E4DF1 /* FocusTimerTests.swift */,
 				F1E49305BE7ADFE006BA2DD6 /* HabitIconTests.swift */,
 				0C17A773DB75FA1778A5BF9D /* HabitStreakTests.swift */,
 				7DEBF86B6CB764E6A2B26C59 /* SolarTimeTests.swift */,
@@ -1041,6 +1044,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				19112B389C8D2F5634EFBC05 /* AlarmScheduleTests.swift in Sources */,
+				900BDE26C35F217151249830 /* FocusTimerTests.swift in Sources */,
 				868A18E5116072C60828A6A5 /* HabitIconTests.swift in Sources */,
 				83B74D8A22DCB93BAEE6FECC /* HabitStreakTests.swift in Sources */,
 				4AB6E98CAABE6E1DA8140B5B /* SolarTimeTests.swift in Sources */,

@@ -35,7 +35,11 @@ final class AppContainer {
         let store = settings
         habits = HabitRepository(context: context, reminders: HabitReminders(solar: solar)) { store.region }
         plans = PlanRepository(context: context)
-        focusTimer = FocusTimerViewModel(scheduler: scheduler, plans: plans)
+        focusTimer = FocusTimerViewModel(scheduler: scheduler, plans: plans) { [solar] now in
+            // Tomorrow too, so a session past midnight still sees Bomdod.
+            let tomorrow = Calendar.current.date(byAdding: .day, value: 1, to: now) ?? now
+            return [now, tomorrow].flatMap { solar.cycle(for: $0, region: store.region).times }
+        }
     }
 
     // MARK: Screens

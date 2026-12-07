@@ -21,47 +21,62 @@ struct FocusTimerView: View {
     }
 
     var body: some View {
-        TimelineView(.animation(minimumInterval: 1.0 / 30, paused: !viewModel.isRunning)) { context in
-            ScrollView {
-                VStack(spacing: 0) {
-                    taskRow
-                        .frame(height: 24)
-                        .padding(.bottom, AppSpacing.s8)
+        ScrollView {
+            VStack(spacing: 0) {
+                taskRow
+                    .frame(height: 24)
+                    .padding(.bottom, AppSpacing.s8)
+                // Only the hourglass redraws at 30 fps; the rest of the screen does not.
+                TimelineView(.animation(minimumInterval: 1.0 / 30, paused: !viewModel.isRunning)) { context in
                     Hourglass(progress: viewModel.progress(at: context.date), isRunning: viewModel.isRunning, time: context.date)
-                        .frame(width: 170, height: 170)
-                        .accessibilityHidden(true)
-                        .padding(.bottom, AppSpacing.s20)
-                    Text(format(viewModel.remaining(at: context.date)))
-                        .font(.appHero)
-                        .tracking(1)
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.6)
-                        .foregroundStyle(Color.solarTextPrimary)
-                        .contentTransition(.numericText(countsDown: true))
-                        .accessibilityIdentifier("focus_time")
-                        .accessibilityLabel("Qolgan vaqt \(format(viewModel.remaining(at: context.date)))")
-                        // Tap the time to set a custom duration (only when idle).
-                        .onTapGesture { if viewModel.status == .idle { isPickingDuration = true } }
-                        .accessibilityAddTraits(viewModel.status == .idle ? .isButton : [])
-                        .accessibilityHint(viewModel.status == .idle ? "Vaqtni o'zgartirish" : "")
-                    Text(statusText)
-                        .font(.footnote)
-                        .foregroundStyle(viewModel.isLocked ? Color.solarPrimary : Color.solarTextMuted)
-                        .padding(.bottom, AppSpacing.s24)
-                    presets
-                        .padding(.bottom, AppSpacing.s12)
-                    deepWorkRow
-                        .padding(.bottom, AppSpacing.s12)
-                    keepScreenOnRow
-                        .padding(.bottom, 28)
-                    controls
                 }
-                .padding(.horizontal, AppSpacing.s20)
-                .padding(.top, AppSpacing.s4)
+                .frame(width: 170, height: 170)
+                .accessibilityHidden(true)
+                .padding(.bottom, AppSpacing.s20)
+                // Each second while running; each minute when stopped, which
+                // keeps the prayer warning current.
+                TimelineView(.periodic(from: .now, by: viewModel.isRunning ? 1 : 60)) { context in
+                    VStack(spacing: 0) {
+                        Text(format(viewModel.remaining(at: context.date)))
+                            .font(.appHero)
+                            .tracking(1)
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.6)
+                            .foregroundStyle(Color.solarTextPrimary)
+                            .contentTransition(.numericText(countsDown: true))
+                            .accessibilityIdentifier("focus_time")
+                            .accessibilityLabel("Qolgan vaqt \(format(viewModel.remaining(at: context.date)))")
+                            // Tap the time to set a custom duration (only when idle).
+                            .onTapGesture { if viewModel.status == .idle { isPickingDuration = true } }
+                            .accessibilityAddTraits(viewModel.status == .idle ? .isButton : [])
+                            .accessibilityHint(viewModel.status == .idle ? "Vaqtni o'zgartirish" : "")
+                        Text(statusText(at: context.date))
+                            .font(.footnote)
+                            .multilineTextAlignment(.center)
+                            .foregroundStyle(isHighlighted(at: context.date) ? Color.solarPrimary : Color.solarTextMuted)
+                    }
+                    .onChange(of: Int(context.date.timeIntervalSince1970)) { viewModel.tick(context.date) }
+                }
                 .padding(.bottom, AppSpacing.s24)
+                presets
+                    .padding(.bottom, AppSpacing.s12)
+                deepWorkRow
+                    .padding(.bottom, AppSpacing.s12)
+                keepScreenOnRow
+                    .padding(.bottom, AppSpacing.s12)
+                rhythmRow
             }
-            .scrollBounceBehavior(.basedOnSize)
-            .onChange(of: Int(context.date.timeIntervalSince1970)) { viewModel.tick(context.date) }
+            .padding(.horizontal, AppSpacing.s20)
+            .padding(.top, AppSpacing.s4)
+            .padding(.bottom, AppSpacing.s24)
+        }
+        .scrollBounceBehavior(.basedOnSize)
+        // Pinned, so the toggles never push Start off screen.
+        .safeAreaInset(edge: .bottom) {
+            controls
+                .padding(.vertical, AppSpacing.s12)
+                .frame(maxWidth: .infinity)
+                .background(Color.solarBackground)
         }
         .background(Color.solarBackground)
         .navigationTitle("Qumsoat Fokus")
@@ -71,13 +86,25 @@ struct FocusTimerView: View {
         .sensoryFeedback(.success, trigger: viewModel.status == .completed) { _, new in new }
     }
 
-    private var statusText: String {
-        switch viewModel.status {
-        case .completed: "Fokus vaqti tugadi 🎉"
-        case .running: viewModel.isLocked ? "🔒 Deep Work" : "Fokusda bo'ling"
-        case .paused: "Pauza"
-        case .idle: "Vaqtni o'zgartirish uchun bosing"
+    private func statusText(at now: Date) -> String {
+        if let prayer = viewModel.prayerPause {
+            return "🕌 \(prayer.title) vaqti. Namozdan so'ng davom eting"
         }
+        if let prayer = viewModel.upcomingPrayer(at: now) {
+            return "\(prayer.event.title) \(prayer.date.formatted(date: .omitted, time: .shortened)) da fokus pauza bo'ladi"
+        }
+        switch (viewModel.status, viewModel.phase) {
+        case (.completed, .rest): return "Tanaffus tugadi. Yana fokusmi?"
+        case (.completed, .focus): return "Fokus vaqti tugadi 🎉"
+        case (.running, .rest): return "☕ Tanaffus. Turing, suv iching"
+        case (.running, .focus): return viewModel.isLocked ? "🔒 Deep Work" : "Fokusda bo'ling"
+        case (.paused, _): return "Pauza"
+        case (.idle, _): return "Vaqtni o'zgartirish uchun bosing"
+        }
+    }
+
+    private func isHighlighted(at now: Date) -> Bool {
+        viewModel.isLocked || viewModel.prayerPause != nil || viewModel.phase == .rest || viewModel.upcomingPrayer(at: now) != nil
     }
 
     /// Attached plan: plain muted text, ✕ detaches it.
@@ -191,6 +218,63 @@ struct FocusTimerView: View {
         .background(Color.solarCard, in: .rect(cornerRadius: AppSpacing.cardRadius))
     }
 
+    /// Pomodoro breaks and the prayer pause.
+    private var rhythmRow: some View {
+        VStack(spacing: 0) {
+            Toggle(isOn: $viewModel.startsBreaks) {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Avto tanaffus")
+                        .font(.system(.subheadline, weight: .medium))
+                        .foregroundStyle(Color.solarTextPrimary)
+                    Text("Har fokusdan so'ng \(viewModel.shortBreakMinutes) daq, har \(FocusTimerModel.sessionsPerLongBreak)-sidan so'ng \(viewModel.longBreakMinutes) daq")
+                        .font(.caption)
+                        .foregroundStyle(Color.solarTextMuted)
+                }
+            }
+            .padding(.vertical, 10)
+            .accessibilityIdentifier("focus_breaks")
+            if viewModel.startsBreaks {
+                Divider().overlay(Color.solarCardBorder)
+                breakPicker("Qisqa tanaffus", selection: $viewModel.shortBreakMinutes, choices: FocusTimerModel.shortBreakChoices)
+                    .accessibilityIdentifier("focus_short_break")
+                Divider().overlay(Color.solarCardBorder)
+                breakPicker("Uzun tanaffus", selection: $viewModel.longBreakMinutes, choices: FocusTimerModel.longBreakChoices)
+                    .accessibilityIdentifier("focus_long_break")
+            }
+            Divider().overlay(Color.solarCardBorder)
+            Toggle(isOn: $viewModel.pausesForPrayer) {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Namoz vaqtida pauza")
+                        .font(.system(.subheadline, weight: .medium))
+                        .foregroundStyle(Color.solarTextPrimary)
+                    Text("Namoz kirganda fokus to'xtaydi, ilovalar ochiladi")
+                        .font(.caption)
+                        .foregroundStyle(Color.solarTextMuted)
+                }
+            }
+            .padding(.vertical, 10)
+            .accessibilityIdentifier("focus_prayer_pause")
+        }
+        .tint(Color.solarPrimary)
+        .disabled(viewModel.isRunning)
+        .padding(.leading, AppSpacing.s16)
+        .padding(.trailing, AppSpacing.s12)
+        .background(Color.solarCard, in: .rect(cornerRadius: AppSpacing.cardRadius))
+    }
+
+    /// One break length as a menu of minute choices.
+    private func breakPicker(_ title: String, selection: Binding<Int>, choices: [Int]) -> some View {
+        Picker(selection: selection) {
+            ForEach(choices, id: \.self) { Text("\($0) daq").tag($0) }
+        } label: {
+            Text(title)
+                .font(.subheadline)
+                .foregroundStyle(Color.solarTextPrimary)
+        }
+        .pickerStyle(.menu)
+        .frame(minHeight: 44)
+    }
+
     private var controls: some View {
         HStack(spacing: AppSpacing.s12) {
             if viewModel.status != .idle {
@@ -202,7 +286,15 @@ struct FocusTimerView: View {
                     .contentShape(.rect)
                     .accessibilityIdentifier("focus_reset")
             }
-            if viewModel.isRunning {
+            if viewModel.isRunning && viewModel.phase == .rest {
+                Button {
+                    Task { await viewModel.didTapSkipBreak() }
+                } label: {
+                    pill("O'tkazish", symbol: "forward.fill", filled: true)
+                }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("focus_skip_break")
+            } else if viewModel.isRunning {
                 Button(action: viewModel.didTapPause) {
                     pill("Pauza", symbol: "pause.fill", filled: true)
                 }
@@ -227,7 +319,7 @@ struct FocusTimerView: View {
 
     private var startTitle: String {
         switch viewModel.status {
-        case .completed: "Yana boshlash"
+        case .completed: viewModel.phase == .rest ? "Fokusni boshlash" : "Yana boshlash"
         case .paused: "Davom etish"
         default: "Boshlash"
         }
